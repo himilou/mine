@@ -7,6 +7,7 @@
 #include <QMenuBar>
 #include <QAction>
 #include <QMessageBox>
+#include <QIcon>
 #include "cellbutton.h"
 #include "../engine/Board.h"
 
@@ -49,7 +50,8 @@ private:
     std::vector<std::vector<QPushButton*>> buttons;
     QGridLayout *grid = nullptr;
 
-
+    QIcon flagIcon;
+    QIcon mineIcon;
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();

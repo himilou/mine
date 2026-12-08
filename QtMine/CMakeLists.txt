@@ -14,6 +14,14 @@ qt_add_executable(QtMine
     cellbutton.h cellbutton.cpp
 )
 
+qt_add_resources(QtMine "resource"
+    PREFIX "/icons"
+    BASE "${MINESWEEPER_ICONS_DIR}"
+    FILES
+        "${MINESWEEPER_ICONS_DIR}/flag.png"
+        "${MINESWEEPER_ICONS_DIR}/mine.png"
+)
+
 target_link_libraries(QtMine
     PRIVATE
         Qt::Core

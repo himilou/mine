@@ -13,6 +13,10 @@ MainWindow::MainWindow(QWidget *parent)
 
     CreateMenuBar();
 
+    flagIcon.addFile(":/icons/flag.png", QSize(), QIcon::Normal);
+    mineIcon.addFile(":/icons/mine.png", QSize(), QIcon::Normal);
+    mineIcon.addFile(":/icons/mine.png", QSize(), QIcon::Disabled);
+
     //you only get one style sheet so set all colors here. Any additional calls to setStyleSheet overwrite this one completely.
 
     /*
@@ -66,13 +70,13 @@ void MainWindow::ButtonClicked()
 void MainWindow::OnCellClicked(int row, int col)
 {
      QPushButton *btn = buttons[row][col];
-    if(btn->text()=="F") return; //no left clicks on flagged buttons
+    if(btn->property("flagged") == true) return; //no left clicks on flagged buttons
 
     int cellval = gameboard->CheckClick(row, col, false);
     qDebug() << "Clicked row" << row << "col" << col << ((cellval == 1) ? " A mine!" : " ");
 
     if (cellval == 1) {
-        btn->setText("*");
+        btn->setIcon(mineIcon);;
         btn->setStyleSheet("background-color: red;");
         qDebug() << "BOOM at" << row << col;
         ShowMinesAndDisable();
@@ -98,11 +102,13 @@ void MainWindow::OnCellClicked(int row, int col)
 {
 
      QPushButton *btn = buttons[row][col];
-     if (btn->text() == "F") {
-         btn->setText("");
-         btn->setStyleSheet("");
+    if (btn->property("flagged").toBool()) {
+        btn->setIcon(QIcon()); //empty icon
+        btn->setProperty("flagged", false);
+        btn->setStyleSheet("");
      } else {
-         btn->setText("F");
+         btn->setIcon(flagIcon);
+         btn->setProperty("flagged", true);
          btn->setStyleSheet("color: red;");
      }
 
@@ -125,7 +131,7 @@ void MainWindow::ShowMinesAndDisable()
         for (int c = 0; c < board_cols; c++){
             btn = buttons[r][c];
             if(minelist[r][c] == true){
-                btn->setText("*");
+                btn->setIcon(mineIcon);
                 btn->setStyleSheet("background-color: red;");
             }
             else{
