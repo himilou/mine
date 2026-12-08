@@ -62,10 +62,12 @@ void MainWindow::ButtonClicked()
 
 void MainWindow::OnCellClicked(int row, int col)
 {
+     QPushButton *btn = buttons[row][col];
+    if(btn->text()=="F") return; //no left clicks on flagged buttons
+
     bool ismine = gameboard->CheckClick(row, col);
     qDebug() << "Clicked row" << row << "col" << col << (ismine ? " A mine!" : " ");
 
-    QPushButton *btn = buttons[row][col];
     if (ismine) {
         btn->setText("*");
         btn->setStyleSheet("background-color: red;");
@@ -77,6 +79,24 @@ void MainWindow::OnCellClicked(int row, int col)
         btn->setStyleSheet(QString("color: %1;").arg(numColors[v]));
     }
     btn->setEnabled(false);   // revealed cells can't be clicked again
+}
+
+/*
+ *  void MainWindow::OnCellRightClicked(int row, int col)
+ *  The MainWindow reciever of the emit RightClicked signal from CellButton() class.
+ *  If unmarked sets the cell to a F for flag if its marked it unmarks it
+ *
+ */
+ void MainWindow::OnCellRightClicked(int row, int col)
+{
+     QPushButton *btn = buttons[row][col];
+     if (btn->text() == "F") {
+         btn->setText("");
+         btn->setStyleSheet("");
+     } else {
+         btn->setText("F");
+         btn->setStyleSheet("color: red;");
+     }
 }
 
 /*
@@ -115,27 +135,21 @@ void MainWindow::InitializeButtons(QGridLayout* grid, unsigned rows, unsigned co
 {
     //size the array
     buttons.assign(rows, std::vector<QPushButton*>(cols, nullptr));
-    for(int i = 0; i < 3; i++){
-        char c = 65 + i;
-        QString str;
-        str += c;
-        auto *btn = new QPushButton(str);
-        btn->setFixedSize(32, 32);
-        grid->addWidget(btn, 0, i);
-    }
 
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++){
             QString str = QChar('0' + r) + ' ' + QChar('0'+ c);
-            auto *btn = new QPushButton(); //add str to QPushButton to name window
+            auto *btn = new CellButton(r, c); //add str to QPushButton to name window
             btn->setFixedSize(32, 32);
             grid->addWidget(btn, r, c);
             buttons[r][c] = btn;
             //attach properties to each button so we know who it is.
             btn->setProperty("row", r);
             btn->setProperty("col", c);
-            //wire the button click event to the handler
-            connect(btn, &QPushButton::clicked, this, &MainWindow::ButtonClicked);
+            //wire the button click event to the handler this will pass through CellButton unchanged
+            connect(btn, &CellButton::clicked, this, &MainWindow::ButtonClicked);
+            //connect the button emit to the MainWindow handler
+            connect(btn, &CellButton::rightClicked, this, &MainWindow::OnCellRightClicked);
         }
     }
 }

@@ -6,6 +6,7 @@
 #include <QGridLayout>
 #include <QMenuBar>
 #include <QAction>
+#include "cellbutton.h"
 #include "../engine/Board.h"
 
 QT_BEGIN_NAMESPACE
@@ -55,6 +56,7 @@ public:
 private:
     void InitializeButtons(QGridLayout* grid, unsigned rows, unsigned cols);
     void OnCellClicked(int row, int col);
+    void OnCellRightClicked(int row, int col);
     void ShowMinesAndDisable();
     void CreateMenuBar();
     void NewGame();

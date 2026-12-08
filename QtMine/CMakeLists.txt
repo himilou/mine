@@ -11,6 +11,7 @@ qt_add_executable(QtMine
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    cellbutton.h cellbutton.cpp
 )
 
 target_link_libraries(QtMine
