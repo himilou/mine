@@ -9,6 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    setWindowTitle("QtMine");
 
     CreateMenuBar();
 
@@ -32,10 +33,12 @@ MainWindow::MainWindow(QWidget *parent)
     //Gridlayout arranges widgets for you. A grid layout places them by (row, column).
     grid = new QGridLayout;
     grid->setSpacing(0);
-    grid->setSizeConstraint(QLayout::SetFixedSize); //make window fit board buttons
+    //grid->setSizeConstraint(QLayout::SetFixedSize); //make window fit board buttons
     grid->setContentsMargins(12, 12, 12, 12);
+    grid->setAlignment(Qt::AlignCenter);
 
     ui->centralwidget->setLayout(grid);
+    ui->centralwidget->setMinimumSize(340, 240);  //keep title from getting squished
     //resize main window to grid size
     layout()->setSizeConstraint(QLayout::SetFixedSize);
 
@@ -65,20 +68,24 @@ void MainWindow::OnCellClicked(int row, int col)
      QPushButton *btn = buttons[row][col];
     if(btn->text()=="F") return; //no left clicks on flagged buttons
 
-    bool ismine = gameboard->CheckClick(row, col);
-    qDebug() << "Clicked row" << row << "col" << col << (ismine ? " A mine!" : " ");
+    int cellval = gameboard->CheckClick(row, col, false);
+    qDebug() << "Clicked row" << row << "col" << col << ((cellval == 1) ? " A mine!" : " ");
 
-    if (ismine) {
+    if (cellval == 1) {
         btn->setText("*");
         btn->setStyleSheet("background-color: red;");
         qDebug() << "BOOM at" << row << col;
         ShowMinesAndDisable();
+        GameOver(false);
     } else {
         int v = gameboard->ValueAt(row, col);
         btn->setText(v == 0 ? "" : QString::number(v));
         btn->setStyleSheet(QString("color: %1;").arg(numColors[v]));
     }
     btn->setEnabled(false);   // revealed cells can't be clicked again
+    if(cellval == 99){
+        GameOver(true);
+    }
 }
 
 /*
@@ -89,6 +96,7 @@ void MainWindow::OnCellClicked(int row, int col)
  */
  void MainWindow::OnCellRightClicked(int row, int col)
 {
+
      QPushButton *btn = buttons[row][col];
      if (btn->text() == "F") {
          btn->setText("");
@@ -96,6 +104,11 @@ void MainWindow::OnCellClicked(int row, int col)
      } else {
          btn->setText("F");
          btn->setStyleSheet("color: red;");
+     }
+
+     int cellval = gameboard->CheckClick(row, col, true);
+     if(cellval == 99){
+         GameOver(true);
      }
 }
 
@@ -253,6 +266,26 @@ void MainWindow::CreateMenuBar()
     exitAct->setShortcut(QKeySequence::Quit);          // Ctrl+Q
     connect(exitAct, &QAction::triggered, this, &MainWindow::close);
 
+}
+
+void MainWindow::GameOver(bool winner)
+{
+    QString txt = "";
+    QString title = "";
+    if(winner){
+        title = "Winner :)";
+        txt = "YOU WIN!";
+    }
+    else
+    {
+        txt = "You hit a mine. Play again?";
+        title = "Looser :(";
+    }
+    auto answer = QMessageBox::question(this, title,
+                                        txt,
+                                        QMessageBox::Yes | QMessageBox::No);
+    if (answer == QMessageBox::Yes)
+        NewGame();
 }
 
 MainWindow::~MainWindow()

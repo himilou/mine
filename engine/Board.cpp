@@ -10,19 +10,46 @@ Board::~Board(){ }
 bool Board::CheckClick(const unsigned row, const unsigned col)
 returns true if the coodinates contained a mine.
 */
-bool Board::CheckClick(const unsigned row, const unsigned col)
+int Board::CheckClick(const unsigned row, const unsigned col, const bool rightclick)
 {
+    //ugly fix this
     ++clicks;
-    if(theboard[row][col] == MINE){
-        return true;
+    if(rightclick == false){
+        if(theboard[row][col].value == MINE){
+            return 1;
+        }
     }
-    return false;
+    if(rightclick){
+        if(theboard[row][col].marked == 'F'){
+            //already marked, unmark
+            theboard[row][col].marked = 0;
+            theboard[row][col].correct = false;
+            ++unplayed_squares;
+        }
+        else{
+            theboard[row][col].marked = 'F';
+            if(theboard[row][col].value == MINE)
+                theboard[row][col].correct = true;
+            --unplayed_squares;
+            if(unplayed_squares <= 0){
+                return 99;
+            }
+        }
+        return 0;
+    }
+
+    --unplayed_squares;
+    if(unplayed_squares <= 0){
+        //winner
+        return 99;
+    }
+    return 0;
 }
 
 
 unsigned Board::ValueAt(const unsigned row, const unsigned col)
 {
-    return theboard[row][col];
+    return theboard[row][col].value;
 }
 
 /*
@@ -41,9 +68,10 @@ Create an array of row and col size and then fill it with mines up to mine count
 void Board::InitializeBoard(int mines)
 {
     minecount = mines;
-    clicks = 0;
+    clicks = mines_flagged = 0;
+    unplayed_squares = cols * rows;
     int initialvalue = 0;
-    theboard.assign(rows, std::vector<int>(cols, initialvalue));
+    theboard.assign(rows, std::vector<BoardCell>(cols));
 
     std::random_device rd;                           // gets a seed from the OS
     std::mt19937 gen(rd());                          // generator: create once, reuse
@@ -55,8 +83,8 @@ void Board::InitializeBoard(int mines)
             unsigned r = randrow(gen);
             unsigned c = randcol(gen);
 
-            if(theboard[r][c] == 0){
-                theboard[r][c] = (MINE);
+            if(theboard[r][c].value == 0){
+                theboard[r][c].value = (MINE);
                 break;
             }
         }
@@ -72,7 +100,7 @@ void Board::SetValues()
 {
     for(unsigned row = 0; row < rows; row++){
         for (unsigned col = 0; col < cols; col++){
-            if(theboard[row][col] == MINE){
+            if(theboard[row][col].value == MINE){
                 SetValueArroundMine(row, col);
             }
         }
@@ -86,7 +114,7 @@ Cells off the edge of the grid don't count, and neither does the cell itself.
 Assume row and col are always inside the grid, and the grid is rectangular and non-empty.
 
 */
-int Board::CountNeighbors(const std::vector<std::vector<int>>& grid, int row, int col, int lookfor/*lookfor default = MINE */)
+int Board::CountNeighbors(const std::vector<std::vector<BoardCell>>& grid, int row, int col, int lookfor/*lookfor default = MINE */)
 {
     int count = 0;
     int max_row = grid.size() - 1;
@@ -105,7 +133,7 @@ int Board::CountNeighbors(const std::vector<std::vector<int>>& grid, int row, in
 
             //skip our location
             if((cur_row == (unsigned)row) && (cur_col == (unsigned)col)) continue;
-            if(grid[cur_row][cur_col] == lookfor) ++count;
+            if(grid[cur_row][cur_col].value == lookfor) ++count;
         }
     }
     return count;
@@ -193,7 +221,7 @@ returns a reference to the cell so the ugly cast does not have to be everywhere
 */
 int& Board::Cell(int r, int c)
 {
-    return theboard[static_cast<std::size_t>(r)][static_cast<std::size_t>(c)];
+    return theboard[static_cast<std::size_t>(r)][static_cast<std::size_t>(c)].value;
 }
 
 /*
@@ -209,7 +237,7 @@ std::vector<std::vector<bool>> Board::RevealAll()
 
     for(unsigned row = 0; row < rows; row++){
         for (unsigned col = 0; col < cols; col++){
-            if(theboard[row][col] == MINE){
+            if(theboard[row][col].value == MINE){
                 minelist[row][col] = true;
             }
         }
@@ -228,7 +256,7 @@ void Board::DumpBoard()
     cout << "Current Board:" << std::endl;
     for(unsigned row = 0; row < rows; row++){
         for (unsigned col = 0; col < cols; col++){
-            char val = (theboard[row][col] == MINE) ? '*' : static_cast<char>('0' + theboard[row][col]);
+            char val = (theboard[row][col].value == MINE) ? '*' : static_cast<char>('0' + theboard[row][col].value);
             cout << val << " ";
         }
         cout << std::endl;

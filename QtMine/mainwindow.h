@@ -6,6 +6,7 @@
 #include <QGridLayout>
 #include <QMenuBar>
 #include <QAction>
+#include <QMessageBox>
 #include "cellbutton.h"
 #include "../engine/Board.h"
 
@@ -64,6 +65,7 @@ private:
     void MediumBoard();
     void LargeBoard();
     void ClearButtons();
+    void GameOver(bool winner);
 
 
     //slots marks functions that response to signals
