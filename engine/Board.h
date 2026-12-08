@@ -33,6 +33,7 @@ class Board
         std::vector<std::vector<BoardCell>> theboard = {};
 
         static constexpr int MINE = 9;
+        static constexpr int WINNER = 99;
 
     public:
         void InitializeBoard(int mines);
@@ -48,6 +49,7 @@ class Board
         int CountNeighbors(const std::vector<std::vector<BoardCell>>& grid, int row, int col, int lookfor = MINE);
         bool CheckInbounds(const int x, const int y);
         int& Cell(int x, int y);
+        int CheckRightClick(const unsigned row, const unsigned col);
 };
 
 #endif // BOARD_H

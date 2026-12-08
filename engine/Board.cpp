@@ -12,38 +12,48 @@ returns true if the coodinates contained a mine.
 */
 int Board::CheckClick(const unsigned row, const unsigned col, const bool rightclick)
 {
-    //ugly fix this
     ++clicks;
-    if(rightclick == false){
-        if(theboard[row][col].value == MINE){
-            return 1;
-        }
-    }
     if(rightclick){
-        if(theboard[row][col].marked == 'F'){
-            //already marked, unmark
-            theboard[row][col].marked = 0;
-            theboard[row][col].correct = false;
-            ++unplayed_squares;
-        }
-        else{
-            theboard[row][col].marked = 'F';
-            if(theboard[row][col].value == MINE)
-                theboard[row][col].correct = true;
-            --unplayed_squares;
-            if(unplayed_squares <= 0){
-                return 99;
-            }
-        }
-        return 0;
+        return CheckRightClick(row, col);
+    }
+
+    if(theboard[row][col].value == MINE){
+        return 1;
     }
 
     --unplayed_squares;
     if(unplayed_squares <= 0){
         //winner
-        return 99;
+        return WINNER;
     }
     return 0;
+}
+
+/*
+ * int Board::CheckRightClick(const unsigned row, const unsigned col)
+ * Handles right clicks. If the square is not marked marks it. If previously marked unmarks it
+ * if we mark a square and its the last one returns 99 for WINNER
+ */
+int Board::CheckRightClick(const unsigned row, const unsigned col)
+{
+    int ret_val = 0;
+    if(theboard[row][col].marked == 'F'){
+        //already marked, unmark
+        theboard[row][col].marked = 0;
+        theboard[row][col].correct = false;
+        ++unplayed_squares;
+    }
+    else{
+        theboard[row][col].marked = 'F';
+        if(theboard[row][col].value == MINE)
+            theboard[row][col].correct = true;
+        --unplayed_squares;
+    }
+    if(unplayed_squares <= 0){
+        ret_val = WINNER;
+    }
+    return ret_val;
+
 }
 
 

@@ -131,8 +131,13 @@ void MainWindow::ShowMinesAndDisable()
         for (int c = 0; c < board_cols; c++){
             btn = buttons[r][c];
             if(minelist[r][c] == true){
+                if(btn->property("flagged").toBool() == false){
                 btn->setIcon(mineIcon);
                 btn->setStyleSheet("background-color: red;");
+                }
+                else{
+                    btn->setStyleSheet("");
+                }
             }
             else{
                 btn->setText("");
@@ -180,9 +185,7 @@ void MainWindow::NewGame()
 
     InitializeButtons(grid, board_rows, board_cols);
 
-    if(gameboard != nullptr)
-        delete gameboard;
-    gameboard = new Board(board_rows,board_cols);
+    gameboard = std::make_unique<Board>(board_rows,board_cols);
     gameboard->InitializeBoard(board_mines);
 }
 
@@ -296,7 +299,7 @@ void MainWindow::GameOver(bool winner)
 
 MainWindow::~MainWindow()
 {
-    if(gameboard != nullptr) delete gameboard;
+    if(gameboard != nullptr) gameboard.reset();
     delete ui;
 }
 

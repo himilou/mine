@@ -8,6 +8,7 @@
 #include <QAction>
 #include <QMessageBox>
 #include <QIcon>
+#include <memory>
 #include "cellbutton.h"
 #include "../engine/Board.h"
 
@@ -45,7 +46,7 @@ private:
     unsigned board_cols = 0;
     unsigned board_mines = 0;
 
-    Board* gameboard =  nullptr;
+    std::unique_ptr<Board> gameboard =  nullptr;
 
     std::vector<std::vector<QPushButton*>> buttons;
     QGridLayout *grid = nullptr;
