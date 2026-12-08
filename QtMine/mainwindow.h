@@ -6,7 +6,7 @@
 #include <QGridLayout>
 #include <QMenuBar>
 #include <QAction>
-#include "Board.h"
+#include "../engine/Board.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,15 +14,33 @@ class MainWindow;
 }
 QT_END_NAMESPACE
 
+//definitions for board sizes and mine count
+const unsigned SMALL_ROWS = 7;
+const unsigned SMALL_COLS = 7;
+const unsigned  SMAll_MINES = 7;
+
+const unsigned MEDIUM_ROWS = 10;
+const unsigned MEDIUM_COLS = 10;
+const unsigned MEDIUM_MINES = 10;
+
+const unsigned LARGE_ROWS = 20;
+const unsigned LARGE_COLS = 20;
+const unsigned LARGE_MINES = 20;
+
+//mine identifier color array. Used in stylesheet to color mine closeness numbers.
+
+static const char *numColors[] = { "", "blue", "green", "red", "navy",
+                                  "maroon", "teal", "black", "gray" };
+
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
 private:
     Ui::MainWindow *ui;
-    unsigned board_rows = 7;
-    unsigned board_cols = 7;
-    unsigned board_mines = 7;
+    unsigned board_rows = 0;
+    unsigned board_cols = 0;
+    unsigned board_mines = 0;
 
     Board* gameboard =  nullptr;
 

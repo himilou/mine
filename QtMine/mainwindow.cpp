@@ -12,9 +12,22 @@ MainWindow::MainWindow(QWidget *parent)
 
     CreateMenuBar();
 
+    //you only get one style sheet so set all colors here. Any additional calls to setStyleSheet overwrite this one completely.
+
+    /*
+     * Caution -
+     * if you set background-color on a QPushButton without also setting a border,
+     * Qt keeps drawing the native button and ignores your background color.
+     * Setting the border switches the button over to fully style-sheet rendered.
+     *
+     */
 
     setStyleSheet("QMainWindow, QStatusBar{ background-color: #34ebe8; }" "QMenuBar"
-                  "{ background-color: #29bcb9; }");
+                  "{ background-color: #29bcb9; }"
+                  // unrevealed cells: raised gray
+                  "QPushButton { background-color: #c8c8c8; border: 2px outset #eeeeee; font-weight: bold; }"
+                  // revealed cells (disabled): flat, darker
+                  "QPushButton:disabled { background-color: #a0a0a0; border: 1px solid #808080; }");
 
     //Gridlayout arranges widgets for you. A grid layout places them by (row, column).
     grid = new QGridLayout;
@@ -61,6 +74,7 @@ void MainWindow::OnCellClicked(int row, int col)
     } else {
         int v = gameboard->ValueAt(row, col);
         btn->setText(v == 0 ? "" : QString::number(v));
+        btn->setStyleSheet(QString("color: %1;").arg(numColors[v]));
     }
     btn->setEnabled(false);   // revealed cells can't be clicked again
 }
@@ -113,7 +127,7 @@ void MainWindow::InitializeButtons(QGridLayout* grid, unsigned rows, unsigned co
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++){
             QString str = QChar('0' + r) + ' ' + QChar('0'+ c);
-            auto *btn = new QPushButton(str);
+            auto *btn = new QPushButton(); //add str to QPushButton to name window
             btn->setFixedSize(32, 32);
             grid->addWidget(btn, r, c);
             buttons[r][c] = btn;
@@ -170,9 +184,9 @@ void MainWindow::ClearButtons()
 void MainWindow::SmallBoard()
 {
     qDebug() << "small board requested";
-    board_rows = 7;
-    board_cols = 7;
-    board_mines = 7;
+    board_rows = SMALL_ROWS;
+    board_cols = SMALL_COLS;
+    board_mines = SMAll_MINES;
     NewGame();
 }
 
@@ -185,18 +199,18 @@ void MainWindow::SmallBoard()
 void MainWindow::MediumBoard()
 {
     qDebug() << "medium board requested";
-    board_rows = 10;
-    board_cols = 10;
-    board_mines = 10;
+    board_rows = MEDIUM_ROWS;
+    board_cols = MEDIUM_COLS;
+    board_mines = MEDIUM_MINES;
     NewGame();
 }
 
 void MainWindow::LargeBoard()
 {
     qDebug() << "large board requested";
-    board_rows = 20;
-    board_cols = 20;
-    board_mines = 20;
+    board_rows = LARGE_ROWS;
+    board_cols = LARGE_COLS;
+    board_mines = LARGE_MINES;
     NewGame();
 }
 
