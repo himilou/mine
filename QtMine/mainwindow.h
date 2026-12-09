@@ -48,11 +48,15 @@ private:
     Ui::MainWindow *ui;
     QGridLayout *grid = nullptr;
     QWidget     *boardWidget = nullptr;
-    QLabel      *mineLabel   = nullptr;
+
+    QLabel  *mineLabel   = nullptr;
+    QLabel  *timeLabel = nullptr;
 
     QIcon flagIcon;
     QIcon mineIcon;
     QIcon wrongIcon;
+
+    unsigned mines_marked = 0;
 
     unsigned board_rows = 0;
     unsigned board_cols = 0;

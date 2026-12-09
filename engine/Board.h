@@ -6,13 +6,16 @@
 
 #define BOARD_H
 
+
+static constexpr int MINE = 9;
+static constexpr int WINNER = 99;
+
 struct BoardCell
 {
     int value = 0;
     char marked = 0;
     bool correct = false;
 };
-
 
 class Board
 {
@@ -31,9 +34,6 @@ class Board
         int unplayed_squares = 0;
 
         std::vector<std::vector<BoardCell>> theboard = {};
-
-        static constexpr int MINE = 9;
-        static constexpr int WINNER = 99;
 
     public:
         void InitializeBoard(int mines);

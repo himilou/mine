@@ -34,8 +34,26 @@ MainWindow::MainWindow(QWidget *parent)
     panelLayout->addWidget(mineLabel);
     panelLayout->addStretch();
 
+    timeLabel = new QLabel("0:4:12");
+    panelLayout->addWidget(timeLabel);
+    //panelLayout->addStretch();
 
     mainLayout->addWidget(panel);
+
+    //Gridlayout arranges widgets for you. A grid layout places them by (row, column).
+    boardWidget = new QWidget;
+    grid = new QGridLayout(boardWidget);
+    grid->setSpacing(0);
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setAlignment(Qt::AlignCenter);
+
+    mainLayout->addWidget(boardWidget, 0, Qt::AlignHCenter);
+
+    ui->centralwidget->setLayout(grid);
+    ui->centralwidget->setMinimumSize(340, 240);  //keep title from getting squished
+    //resize main window to grid size
+    layout()->setSizeConstraint(QLayout::SetFixedSize);
+
     //you only get one style sheet so set all colors here. Any additional calls to setStyleSheet overwrite this one completely.
 
     /*
@@ -52,20 +70,6 @@ MainWindow::MainWindow(QWidget *parent)
                   "QPushButton { background-color: #c8c8c8; border: 2px outset #eeeeee; font-weight: bold; }"
                   // revealed cells (disabled): flat, darker
                   "QPushButton:disabled { background-color: #a0a0a0; border: 1px solid #808080; }");
-
-    //Gridlayout arranges widgets for you. A grid layout places them by (row, column).
-    boardWidget = new QWidget;
-    grid = new QGridLayout(boardWidget);
-    grid->setSpacing(0);
-    grid->setContentsMargins(0, 0, 0, 0);
-    grid->setAlignment(Qt::AlignCenter);
-
-    mainLayout->addWidget(boardWidget, 0, Qt::AlignHCenter);
-
-    ui->centralwidget->setLayout(grid);
-    ui->centralwidget->setMinimumSize(340, 240);  //keep title from getting squished
-    //resize main window to grid size
-    layout()->setSizeConstraint(QLayout::SetFixedSize);
 
     SmallBoard();
 }
@@ -127,10 +131,16 @@ void MainWindow::OnCellClicked(int row, int col)
         btn->setIcon(QIcon()); //empty icon
         btn->setProperty("flagged", false);
         btn->setStyleSheet("");
+        mines_marked--;
+        QString s = QString::number(board_mines - mines_marked);
+        mineLabel->setText(s);
      } else {
          btn->setIcon(flagIcon);
          btn->setProperty("flagged", true);
          btn->setStyleSheet("color: red;");
+         mines_marked++;
+         QString s = QString::number(board_mines - mines_marked);
+         mineLabel->setText(s);
      }
 
      int cellval = gameboard->CheckClick(row, col, true);
@@ -208,6 +218,9 @@ void MainWindow::NewGame()
 
     gameboard = std::make_unique<Board>(board_rows,board_cols);
     gameboard->InitializeBoard(board_mines);
+
+    QString s = QString::number(board_mines);
+    mineLabel->setText(s);
 }
 
 /*
