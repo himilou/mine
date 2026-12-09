@@ -9,6 +9,10 @@
 #include <QMessageBox>
 #include <QIcon>
 #include <memory>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QFrame>
+#include <QLabel>
 #include "cellbutton.h"
 #include "../engine/Board.h"
 
@@ -25,11 +29,11 @@ const unsigned  SMAll_MINES = 7;
 
 const unsigned MEDIUM_ROWS = 10;
 const unsigned MEDIUM_COLS = 10;
-const unsigned MEDIUM_MINES = 10;
+const unsigned MEDIUM_MINES = 15;
 
 const unsigned LARGE_ROWS = 20;
 const unsigned LARGE_COLS = 20;
-const unsigned LARGE_MINES = 20;
+const unsigned LARGE_MINES = 30;
 
 //mine identifier color array. Used in stylesheet to color mine closeness numbers.
 
@@ -42,18 +46,20 @@ class MainWindow : public QMainWindow
 
 private:
     Ui::MainWindow *ui;
+    QGridLayout *grid = nullptr;
+    QWidget     *boardWidget = nullptr;
+    QLabel      *mineLabel   = nullptr;
+
+    QIcon flagIcon;
+    QIcon mineIcon;
+    QIcon wrongIcon;
+
     unsigned board_rows = 0;
     unsigned board_cols = 0;
     unsigned board_mines = 0;
 
     std::unique_ptr<Board> gameboard =  nullptr;
-
     std::vector<std::vector<QPushButton*>> buttons;
-    QGridLayout *grid = nullptr;
-
-    QIcon flagIcon;
-    QIcon mineIcon;
-    QIcon wrongIcon;
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();

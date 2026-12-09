@@ -8,10 +8,6 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
-    ui->setupUi(this);
-    setWindowTitle("QtMine");
-
-    CreateMenuBar();
 
     flagIcon.addFile(":/icons/flag.png", QSize(), QIcon::Normal);
     flagIcon.addFile(":/icons/flag.png", QSize(), QIcon::Disabled);
@@ -20,6 +16,26 @@ MainWindow::MainWindow(QWidget *parent)
     mineIcon.addFile(":/icons/mine.png", QSize(), QIcon::Normal);
     mineIcon.addFile(":/icons/mine.png", QSize(), QIcon::Disabled);
 
+
+    ui->setupUi(this);
+    setWindowTitle("QtMine");
+    CreateMenuBar();
+
+    auto *mainLayout = new QVBoxLayout(ui->centralwidget);   // passing the parent = setLayout
+    mainLayout->setContentsMargins(12, 12, 12, 12);
+    mainLayout->setSpacing(8);
+
+    //panel for score
+    auto *panel = new QFrame;
+    panel->setFrameStyle(QFrame::Panel | QFrame::Sunken);
+    auto *panelLayout = new QHBoxLayout(panel);
+
+    mineLabel   = new QLabel("010");
+    panelLayout->addWidget(mineLabel);
+    panelLayout->addStretch();
+
+
+    mainLayout->addWidget(panel);
     //you only get one style sheet so set all colors here. Any additional calls to setStyleSheet overwrite this one completely.
 
     /*
@@ -38,11 +54,13 @@ MainWindow::MainWindow(QWidget *parent)
                   "QPushButton:disabled { background-color: #a0a0a0; border: 1px solid #808080; }");
 
     //Gridlayout arranges widgets for you. A grid layout places them by (row, column).
-    grid = new QGridLayout;
+    boardWidget = new QWidget;
+    grid = new QGridLayout(boardWidget);
     grid->setSpacing(0);
-    //grid->setSizeConstraint(QLayout::SetFixedSize); //make window fit board buttons
-    grid->setContentsMargins(12, 12, 12, 12);
+    grid->setContentsMargins(0, 0, 0, 0);
     grid->setAlignment(Qt::AlignCenter);
+
+    mainLayout->addWidget(boardWidget, 0, Qt::AlignHCenter);
 
     ui->centralwidget->setLayout(grid);
     ui->centralwidget->setMinimumSize(340, 240);  //keep title from getting squished
