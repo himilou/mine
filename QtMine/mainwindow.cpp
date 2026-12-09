@@ -14,6 +14,9 @@ MainWindow::MainWindow(QWidget *parent)
     CreateMenuBar();
 
     flagIcon.addFile(":/icons/flag.png", QSize(), QIcon::Normal);
+    flagIcon.addFile(":/icons/flag.png", QSize(), QIcon::Disabled);
+    wrongIcon.addFile(":/icons/mine_wrong.png", QSize(), QIcon::Disabled);
+    wrongIcon.addFile(":/icons/mine_wrong.png", QSize(), QIcon::Normal);
     mineIcon.addFile(":/icons/mine.png", QSize(), QIcon::Normal);
     mineIcon.addFile(":/icons/mine.png", QSize(), QIcon::Disabled);
 
@@ -129,23 +132,23 @@ void MainWindow::ShowMinesAndDisable()
     QPushButton *btn = nullptr;
     for (int r = 0; r < board_rows; r++) {
         for (int c = 0; c < board_cols; c++){
-            btn = buttons[r][c];
+            btn = buttons[r][c];           
             if(minelist[r][c] == true){
                 if(btn->property("flagged").toBool() == false){
                 btn->setIcon(mineIcon);
                 btn->setStyleSheet("background-color: red;");
                 }
-                else{
-                    btn->setStyleSheet("");
-                }
             }
             else{
-                btn->setText("");
+                //not a mine but flagged
+                if(btn->property("flagged").toBool()==true){
+                    btn->setIcon(wrongIcon);
+                    btn->setStyleSheet("background-color: #c8c8c8");
+                }
             }
             btn->setEnabled(false);
         }
     }
-
 }
 
 /*

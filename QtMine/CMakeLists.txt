@@ -20,6 +20,7 @@ qt_add_resources(QtMine "resource"
     FILES
         "${MINESWEEPER_ICONS_DIR}/flag.png"
         "${MINESWEEPER_ICONS_DIR}/mine.png"
+        "${MINESWEEPER_ICONS_DIR}/mine_wrong.png"
 )
 
 target_link_libraries(QtMine

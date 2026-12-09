@@ -53,6 +53,7 @@ private:
 
     QIcon flagIcon;
     QIcon mineIcon;
+    QIcon wrongIcon;
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
