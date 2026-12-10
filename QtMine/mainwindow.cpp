@@ -122,7 +122,6 @@ void MainWindow::OnCellClicked(int row, int col)
         btn->setIcon(mineIcon);;
         btn->setStyleSheet("background-color: red;");
         qDebug() << "BOOM at" << row << col;
-        ShowMinesAndDisable();
         GameOver(false);
     } else {
         int v = gameboard->ValueAt(row, col);
@@ -150,6 +149,7 @@ void MainWindow::OnCellClicked(int row, int col)
     if(!btn->isEnabled()){
          return;
     }
+    //if we are umarking a mine clear the flag and return
     if (btn->property("flagged").toBool()) {
         btn->setIcon(QIcon()); //empty icon
         btn->setProperty("flagged", false);
@@ -165,11 +165,11 @@ void MainWindow::OnCellClicked(int row, int col)
          QString s = QString::number(board_mines - mines_marked);
          mineLabel->setText(s);
      }
-
      int cellval = gameboard->CheckClick(row, col, true);
      if(cellval == WINNER){
          GameOver(true);
      }
+
 }
 
 /*
@@ -336,6 +336,7 @@ void MainWindow::CreateMenuBar()
 
 void MainWindow::GameOver(bool winner)
 {
+    ShowMinesAndDisable();
     QString txt = "";
     QString title = "";
     if(winner){
