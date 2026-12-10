@@ -1,7 +1,19 @@
+
+
+#include <QMenuBar>
+#include <QAction>
+#include <QMessageBox>
+#include <QIcon>
+#include <memory>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QFrame>
+#include <QLabel>
+
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "Board.h"
-
+#include "cellbutton.h"
 
 
 MainWindow::MainWindow(QWidget *parent)

@@ -1,11 +1,8 @@
 #ifndef TIMER_H
 
-#include <iostream>
 #include <atomic>
 #include <thread>
 
-#include <functional>
-#include <chrono>
 
 #define TIMER_H
 

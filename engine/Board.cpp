@@ -1,3 +1,6 @@
+
+#include <iostream>
+#include <random>
 #include "Board.h"
 
 using namespace std;

@@ -1,8 +1,7 @@
 #ifndef BOARD_H
 
 #include <vector>
-#include <iostream>
-#include <random>
+
 
 #define BOARD_H
 

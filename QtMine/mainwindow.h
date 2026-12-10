@@ -4,16 +4,9 @@
 #include <QMainWindow>
 #include <QPushButton>
 #include <QGridLayout>
-#include <QMenuBar>
-#include <QAction>
-#include <QMessageBox>
-#include <QIcon>
-#include <memory>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QFrame>
 #include <QLabel>
-#include "cellbutton.h"
+
+
 #include "../engine/Board.h"
 
 QT_BEGIN_NAMESPACE

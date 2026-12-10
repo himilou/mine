@@ -1,6 +1,7 @@
 #include "cellbutton.h"
 
 
+
 CellButton::CellButton(int r, int c, QWidget *parent)
     : QPushButton(parent), row(r), col(c)
 {
