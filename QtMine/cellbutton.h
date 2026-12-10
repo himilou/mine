@@ -15,8 +15,10 @@ public:
 signals:
     void rightClicked(int row, int col);
 
+
 protected:
     void mousePressEvent(QMouseEvent *event) override;
+    void changeEvent(QEvent *event) override;
 
 private:
     int row;

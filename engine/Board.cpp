@@ -18,7 +18,7 @@ int Board::CheckClick(const unsigned row, const unsigned col, const bool rightcl
     }
 
     if(theboard[row][col].value == MINE){
-        return 1;
+        return MINE;
     }
 
     --unplayed_squares;

@@ -24,3 +24,14 @@ void CellButton::mousePressEvent(QMouseEvent *event)
     }
     QPushButton::mousePressEvent(event);     // left click: normal behavior, so clicked still fires
 }
+
+/*
+ * void CellButton::changeEvent(QEvent *event)
+ * Diagnostic function
+ */
+void CellButton::changeEvent(QEvent *event)
+{
+    if (event->type() == QEvent::EnabledChange)
+        qDebug() << "cell" << row << col << "enabled ->" << isEnabled();
+    QPushButton::changeEvent(event);
+}
