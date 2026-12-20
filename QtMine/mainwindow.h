@@ -49,6 +49,8 @@ private:
     QIcon mineIcon;
     QIcon wrongIcon;
 
+    bool gamestarted = false;
+
     unsigned mines_marked = 0;
 
     unsigned board_rows = 0;
@@ -72,6 +74,7 @@ private:
     void MediumBoard();
     void LargeBoard();
     void ClearButtons();
+    void StartGame(unsigned, unsigned);
     void GameOver(bool winner);
 
 

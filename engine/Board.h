@@ -35,7 +35,7 @@ class Board
         std::vector<std::vector<BoardCell>> theboard = {};
 
     public:
-        void InitializeBoard(int mines);
+        void InitializeBoard(int mines, unsigned row, unsigned col);
         int CheckClick(const unsigned row, const unsigned col, const bool rightclick);
         unsigned ValueAt(const unsigned row, const unsigned col);
         void DumpBoard();

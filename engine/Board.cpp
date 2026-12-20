@@ -78,7 +78,7 @@ int Board::CheckNeighbors(int row, int col)
 void Board::InitializeBoard(int mines)
 Create an array of row and col size and then fill it with mines up to mine count
 */
-void Board::InitializeBoard(int mines)
+void Board::InitializeBoard(int mines, unsigned row, unsigned col)
 {
     minecount = mines;
     clicks = mines_flagged = 0;
@@ -95,6 +95,9 @@ void Board::InitializeBoard(int mines)
         while(true){
             unsigned r = randrow(gen);
             unsigned c = randcol(gen);
+            if(r == row && c == col){
+                continue;
+            }
 
             if(theboard[r][c].value == 0){
                 theboard[r][c].value = (MINE);
