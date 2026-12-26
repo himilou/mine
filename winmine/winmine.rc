@@ -1,0 +1,8 @@
+
+
+#include <windows.h>
+#include "resource.h"
+
+IDR_FLAG       RCDATA "..\\resource\\flag.png"
+IDR_MINE       RCDATA "..\\resource\\mine.png"
+IDR_MINE_WRONG RCDATA "..\\resource\\mine_wrong.png"
