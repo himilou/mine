@@ -11,7 +11,7 @@ Board::~Board(){ }
 
 /*
 bool Board::CheckClick(const unsigned row, const unsigned col)
-returns true if the coodinates contained a mine.
+returns MINE if the coodinates contained a mine. Returns WINNER if its the last mine to be marked.
 */
 int Board::CheckClick(const unsigned row, const unsigned col, const bool rightclick)
 {
@@ -124,8 +124,8 @@ void Board::SetValues()
 }
 
 /*
-int CountNeighbors(const std::vector<std::vector<int>>& grid, int row, int col)
-returns how many of the up-to-8 cells surrounding grid[row][col] contain a 1.
+int CountNeighbors(const std::vector<std::vector<BoardCell>>& grid, int row, int col)
+returns how many of the up-to-8 cells surrounding grid[row][col] contain the lookfor value.
 Cells off the edge of the grid don't count, and neither does the cell itself.
 Assume row and col are always inside the grid, and the grid is rectangular and non-empty.
 
@@ -139,12 +139,16 @@ int Board::CountNeighbors(const std::vector<std::vector<BoardCell>>& grid, int r
     for(int r = (-1); r < 2; r++){
         //check out of bounds row
         int x = (row + r);
-        if(x < 0 || x > max_row) continue;
+        if(x < 0 || x > max_row){
+            continue;
+        }
         unsigned cur_row = (unsigned)x;
 
         for(int c = (-1); c < 2; c++){
             int y = (col + c);
-            if(y < 0 || y > max_col) continue;
+            if(y < 0 || y > max_col) {
+                continue;
+            }
             unsigned cur_col = (unsigned)y;
 
             //skip our location
